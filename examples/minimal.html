@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backdrop · minimal example</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    .hero {
+      min-height: 100vh; display: grid; place-content: center; text-align: center;
+      color: #fff; padding: 24px;
+    }
+    .hero h1 { font-size: clamp(36px, 7vw, 80px); margin: 0; letter-spacing: -0.03em; }
+    .hero p { opacity: 0.75; font-size: 18px; }
+    .section { padding: 96px 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <!-- 1. HTML attributes: no JavaScript to write -->
+  <section class="hero" data-backdrop="aurora"
+           data-colors="#4FD1B5, #2E5BFF, #B36BFF"
+           data-background="#050A14">
+    <h1>Hello, Backdrop</h1>
+    <p>This background is one HTML attribute.</p>
+  </section>
+
+  <!-- 2. JavaScript module: full control -->
+  <section class="section" id="second">
+    <h2>Mesh gradient, started from JavaScript</h2>
+    <p>Speed 0.6, colors changed after two seconds.</p>
+  </section>
+
+  <script type="module" src="../backdrop/auto.js"></script>
+  <script type="module">
+    import { mesh } from "../backdrop/backdrop.js";
+    const bg = mesh(document.querySelector("#second"), { speed: 0.6 });
+    setTimeout(() => bg.set({ colors: ["#FF8A5B", "#FFD166", "#06D6A0", "#118AB2"] }), 2000);
+  </script>
+</body>
+</html>

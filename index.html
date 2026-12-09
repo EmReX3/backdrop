@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backdrop — 8 living WebGL backgrounds</title>
+  <meta name="description" content="Eight animated Three.js backgrounds for websites. One line of HTML or one function call. Free, MIT licensed.">
+  <meta name="theme-color" content="#050A14">
+  <meta property="og:title" content="Backdrop — 8 living WebGL backgrounds">
+  <meta property="og:description" content="Eight animated Three.js backgrounds for websites. One line of HTML or one function call. Free, MIT licensed.">
+  <meta property="og:image" content="https://emrex3.github.io/backdrop/assets/og.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="demo/fonts.css">
+  <link rel="stylesheet" href="demo/demo.css">
+  <link rel="modulepreload" href="backdrop/backdrop.js">
+  <link rel="modulepreload" href="backdrop/vendor/three.module.min.js">
+</head>
+<body data-tone="dark">
+  <a class="skip" href="#effects" data-i18n="nav.effects">Effects</a>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="Backdrop">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3" y="3" width="26" height="26" rx="7" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M3 20c5-6 9-6 13-2s8 4 13-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>Backdrop</span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="#effects" data-i18n="nav.effects">Effects</a>
+      <a href="#usage" data-i18n="nav.usage">How to use</a>
+    </nav>
+    <div class="top-end">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="bs">BS</button>
+        <button type="button" data-lang="de">DE</button>
+      </div>
+      <a class="gh" href="https://github.com/EmReX3/backdrop" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" id="stage" aria-labelledby="hero-title">
+      <div class="hero">
+        <p class="eyebrow" data-i18n="hero.eyebrow">8 WebGL backgrounds · free · MIT</p>
+        <h1 id="hero-title" data-i18n-html="hero.title">Living backgrounds,<br>one line of code.</h1>
+        <p class="lede" data-i18n="hero.text">Animated Three.js backgrounds for heroes, sections and landing pages. Pick one below, tune it, copy the code.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="https://github.com/EmReX3/backdrop/archive/refs/heads/main.zip">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="hero.download">Download</span>
+          </a>
+          <a class="btn btn-ghost" href="#usage" data-i18n="hero.usage">How to use</a>
+        </div>
+        <p class="fallback-note" id="fallback-note" hidden data-i18n="fallback.note">WebGL is not available in this browser, so you see the CSS fallback.</p>
+      </div>
+
+      <button class="panel-toggle" id="panel-toggle" type="button" aria-controls="panel" aria-expanded="true">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h8m4 0h0M4 14h2m4 0h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="14" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span data-i18n="panel.toggle">Controls</span>
+      </button>
+
+      <aside class="panel" id="panel" aria-labelledby="panel-name">
+        <div class="panel-head">
+          <div>
+            <p class="panel-group" id="panel-group">Gradient</p>
+            <h2 class="panel-name" id="panel-name">Aurora</h2>
+          </div>
+          <button class="icon-btn" id="panel-close" type="button" data-i18n-aria="panel.hide" aria-label="Hide controls">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="panel-desc" id="panel-desc"></p>
+
+        <div class="field">
+          <span class="field-label" data-i18n="panel.colors">Colors</span>
+          <div class="swatches" id="swatches"></div>
+        </div>
+        <div class="field">
+          <span class="field-label" data-i18n="panel.background">Background</span>
+          <div class="swatches" id="bg-swatch"></div>
+        </div>
+        <div class="field field-pair">
+          <div>
+            <label class="field-label" for="speed"><span data-i18n="panel.speed">Speed</span> <output id="speed-out" for="speed">1.00</output></label>
+            <input type="range" id="speed" min="0" max="3" step="0.05" value="1">
+          </div>
+          <div>
+            <label class="field-label" for="intensity"><span data-i18n="panel.intensity">Intensity</span> <output id="intensity-out" for="intensity">1.00</output></label>
+            <input type="range" id="intensity" min="0.2" max="2" step="0.05" value="1">
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="interactive" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+          <span data-i18n="panel.interactive">Follows the cursor</span>
+        </label>
+
+        <div class="code">
+          <div class="code-tabs" role="tablist" aria-label="Code">
+            <button type="button" role="tab" id="tab-html" aria-selected="true" aria-controls="code-out" data-mode="html">HTML</button>
+            <button type="button" role="tab" id="tab-js" aria-selected="false" aria-controls="code-out" data-mode="js">JavaScript</button>
+          </div>
+          <pre class="code-out" id="code-out" role="tabpanel" tabindex="0"><code></code></pre>
+        </div>
+        <div class="panel-actions">
+          <button class="btn btn-solid btn-small" id="copy" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v6A1.5 1.5 0 0 0 5.5 13H7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            <span id="copy-label" data-i18n="panel.copy">Copy code</span>
+          </button>
+          <button class="btn btn-ghost btn-small" id="reset" type="button" data-i18n="panel.reset">Reset</button>
+        </div>
+        <p class="sr-only" id="announce" aria-live="polite"></p>
+      </aside>
+
+      <nav class="dock" aria-label="Choose an effect" data-i18n-aria="dock.label">
+        <ol class="dock-list" id="dock"></ol>
+        <p class="dock-hint" data-i18n="dock.hint">← → to switch</p>
+      </nav>
+    </section>
+
+    <section class="section" id="effects" aria-labelledby="effects-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="effects-title" data-i18n="effects.title">All eight</h2>
+          <p data-i18n="effects.text">Each one is a single file of shaders, tuned to look good with its default colors and with yours.</p>
+        </header>
+        <ul class="gallery" id="gallery"></ul>
+      </div>
+    </section>
+
+    <section class="section section-usage" id="usage" aria-labelledby="usage-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="usage-title" data-i18n="usage.title">Two ways to use it</h2>
+          <p data-i18n-html="usage.text">Copy the <code>backdrop</code> folder into your project. Then choose whichever way suits you.</p>
+        </header>
+        <div class="usage">
+          <article class="usage-card">
+            <h3 data-i18n="usage.html.title">1 · HTML attributes</h3>
+            <p data-i18n-html="usage.html.text">No JavaScript to write. Add <code>data-backdrop</code> to any element and load <code>auto.js</code> once.</p>
+<pre class="code-block"><code>&lt;section data-backdrop="aurora"
+         data-colors="#4FD1B5, #2E5BFF, #B36BFF"
+         data-background="#050A14"
+         data-speed="1"&gt;
+  &lt;h1&gt;Your content&lt;/h1&gt;
+&lt;/section&gt;
+
+&lt;script type="module" src="backdrop/auto.js"&gt;&lt;/script&gt;</code></pre>
+          </article>
+          <article class="usage-card">
+            <h3 data-i18n="usage.js.title">2 · JavaScript module</h3>
+            <p data-i18n-html="usage.js.text">Import the effect you need. Change options live with <code>set()</code>, remove it with <code>destroy()</code>.</p>
+<pre class="code-block"><code>import { aurora } from "./backdrop/backdrop.js";
+
+const bg = aurora(document.querySelector("#hero"), {
+  colors: ["#4FD1B5", "#2E5BFF", "#B36BFF"],
+  background: "#050A14",
+  speed: 1
+});
+
+bg.set({ speed: 2 });   // change live
+bg.destroy();           // remove</code></pre>
+          </article>
+        </div>
+
+        <h3 class="options-title" data-i18n="usage.options">Options</h3>
+        <dl class="options">
+          <div><dt><code>colors</code> <span>data-colors</span></dt><dd data-i18n="opt.colors">List of colors. Each effect uses 2–4.</dd></div>
+          <div><dt><code>background</code> <span>data-background</span></dt><dd data-i18n="opt.background">Color behind the effect.</dd></div>
+          <div><dt><code>speed</code> <span>data-speed</span></dt><dd data-i18n="opt.speed">Animation speed. 1 is normal, 0 stands still.</dd></div>
+          <div><dt><code>intensity</code> <span>data-intensity</span></dt><dd data-i18n="opt.intensity">How strong the effect is. 1 is normal.</dd></div>
+          <div><dt><code>interactive</code> <span>data-interactive</span></dt><dd data-i18n="opt.interactive">Set to false to ignore the cursor.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="facts-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="facts-title" data-i18n="facts.title">Built to stay out of the way</h2>
+        </header>
+        <ul class="facts">
+          <li><h3 data-i18n="facts.1.title">Sleeps when hidden</h3><p data-i18n="facts.1.text">Stops rendering when scrolled out of view or when the tab is in the background.</p></li>
+          <li><h3 data-i18n="facts.2.title">Respects reduced motion</h3><p data-i18n="facts.2.text">Visitors who ask for less motion get a single still frame.</p></li>
+          <li><h3 data-i18n="facts.3.title">Falls back gracefully</h3><p data-i18n="facts.3.text">Without WebGL the element gets a CSS gradient in the same colors.</p></li>
+          <li><h3 data-i18n="facts.4.title">No build step</h3><p data-i18n="facts.4.text">Plain ES modules. Three.js is bundled, so nothing loads from a CDN.</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p><strong>Backdrop</strong> · <span data-i18n="footer.text">Backdrop is free and open source under the MIT license.</span></p>
+      <p><span data-i18n="footer.made">Made by</span> <a href="https://github.com/EmReX3">EmReX3</a> · <a href="https://github.com/EmReX3/backdrop">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="demo/demo.js"></script>
+</body>
+</html>
